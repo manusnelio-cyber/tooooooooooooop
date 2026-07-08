@@ -1,0 +1,58 @@
+name: caloria
+description: "CalorIA - Inteligência Metabólica por Foto, Suporte Especializado GLP-1 e Marketplace Nutricional."
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Navigation
+  go_router: ^13.2.0
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.3
+
+  # Network
+  dio: ^5.4.1
+  retrofit: ^4.1.0
+
+  # Local Database / Storage
+  drift: ^2.16.0
+  flutter_secure_storage: ^9.0.0
+  shared_preferences: ^2.2.2
+
+  # Firebase & Authentication
+  firebase_core: ^2.27.0
+  firebase_auth: ^4.17.8
+  google_sign_in: ^6.2.1
+  sign_in_with_apple: ^6.1.1
+  local_auth: ^2.2.0
+  firebase_analytics: ^10.8.9
+
+  # Code Generation Support
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.8.1
+
+  # Icons & UI
+  lucide_icons: ^0.321.0
+  flutter_svg: ^2.0.10+1
+
+  # Monetization & In-App Purchases
+  purchases_flutter: ^8.2.0
+  superwallkit_flutter: ^0.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Code Generators
+  build_runner: ^2.4.8
+  riverpod_generator: ^2.3.9
+  freezed: ^2.4.7
+  json_serializable: ^6.7.1
+  drift_dev: ^2.16.0
+  retrofit_generator: ^8.1.0

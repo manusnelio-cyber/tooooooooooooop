@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net (Default Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Common Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 1. Global Foods Collection
+    match /foods/{foodId} {
+      // Anyone can fetch a food doc or list foods for catalog lookup
+      allow read, list: if true;
+      
+      // Client writes are strictly prohibited to prevent data pollution
+      allow write: if false;
+    }
+
+    // 2. User Profiles and Sub-data
+    match /users/{userId}/profile/data {
+      // Only the user themselves can read/write their own profile
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId) && isValidId(userId);
+    }
+
+    // Streak status: Writable by owner, readable by other authenticated users for the Social Layer
+    match /users/{userId}/streak/data {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) && isValidId(userId);
+    }
+
+    // Following list: Readable and writable by the user themselves
+    match /users/{userId}/following/{friendId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // 3. User Meals
+    match /users/{userId}/meals/{mealId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // 4. User Hydration
+    match /users/{userId}/water/{date} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // 5. User Weights
+    match /users/{userId}/weights/{date} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // 6. User Symptoms
+    match /users/{userId}/symptoms/{symptomId} {
+      allow read, write: if isOwner(userId);
+    }
+  }
+}

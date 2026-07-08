@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "food": {
+      "title": "Food Item",
+      "description": "A food catalog item with full nutritional macros",
+      "type": "object",
+      "properties": {
+        "name_pt_br": { "type": "string", "description": "Name in Brazilian Portuguese" },
+        "name_en": { "type": "string", "description": "Name in English" },
+        "category": { "type": "string", "description": "Food category" },
+        "default_portion_g": { "type": "integer", "description": "Default portion size in grams" },
+        "kcal_per_100g": { "type": "number", "description": "Calories per 100g" },
+        "protein_g_per_100g": { "type": "number", "description": "Protein per 100g" },
+        "carbs_g_per_100g": { "type": "number", "description": "Carbohydrates per 100g" },
+        "fat_g_per_100g": { "type": "number", "description": "Fat per 100g" },
+        "fiber_g_per_100g": { "type": "number", "description": "Fiber per 100g" },
+        "aliases": { "type": "array", "description": "Search aliases or synonyms" }
+      },
+      "required": ["name_pt_br", "category", "kcal_per_100g", "protein_g_per_100g", "carbs_g_per_100g", "fat_g_per_100g"]
+    },
+    "profile": {
+      "title": "User Profile",
+      "description": "User profile settings and goals",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "age": { "type": "integer" },
+        "weight": { "type": "number" },
+        "height": { "type": "integer" },
+        "gender": { "type": "string" },
+        "activityLevel": { "type": "string" },
+        "goal": { "type": "string" },
+        "dailyCalorieGoal": { "type": "integer" },
+        "glp1Mode": { "type": "boolean" },
+        "currentStreak": { "type": "integer" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "streak": {
+      "title": "Streak Freeze Status",
+      "description": "Data for streak freezes and insurance status",
+      "type": "object",
+      "properties": {
+        "streakFreezes": { "type": "integer" },
+        "freezeUsedToday": { "type": "boolean" },
+        "lastFreezeUsedDate": { "type": "string" },
+        "lastResetMonth": { "type": "string" }
+      },
+      "required": ["streakFreezes", "freezeUsedToday"]
+    },
+    "following": {
+      "title": "Following Friend",
+      "description": "Metabolic friends whom the user follows",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "currentStreak": { "type": "integer" },
+        "followedAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "currentStreak"]
+    }
+  },
+  "firestore": {
+    "foods/{foodId}": {
+      "schema": "food",
+      "description": "Collection of global Brazilian food items"
+    },
+    "users/{userId}/profile/data": {
+      "schema": "profile",
+      "description": "User's personal profile settings and goals"
+    },
+    "users/{userId}/streak/data": {
+      "schema": "streak",
+      "description": "Streak freeze and insurance details"
+    },
+    "users/{userId}/following/{friendId}": {
+      "schema": "following",
+      "description": "Metabolic friends currently followed"
+    }
+  }
+}

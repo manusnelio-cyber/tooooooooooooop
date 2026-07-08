@@ -1,0 +1,6 @@
+{
+  "name": "CalorIA — Calorias & Nutrição",
+  "description": "App de nutrição inteligente e controle de calorias por foto com inteligência artificial, suporte GLP-1 e marketplace de nutricionistas.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
